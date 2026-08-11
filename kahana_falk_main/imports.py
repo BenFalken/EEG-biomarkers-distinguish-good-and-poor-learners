@@ -11,6 +11,7 @@ from scipy import signal
 from scipy.stats import ttest_ind, ttest_rel, ttest_1samp, sem, zscore
 from scipy.spatial.distance import cdist
 from scipy.optimize import linear_sum_assignment
+import pywt
 from sklearn.metrics import r2_score
 
 # Loading data
@@ -30,8 +31,6 @@ from dask.distributed import wait, as_completed, progress
 import matplotlib
 import matplotlib.pyplot as plt
 from mpl_toolkits.axes_grid1 import make_axes_locatable
-import seaborn as sns
-sns.set_theme(style="darkgrid")  # or "whitegrid" if you prefer
 
 # Other packages
 import os, mne, slurm
@@ -45,6 +44,3 @@ import traceback
 import warnings
 warnings.filterwarnings("ignore")
 np.set_printoptions(suppress=True)
-
-# Misc
-from typing import Any, Dict, List, Optional, Tuple, Union

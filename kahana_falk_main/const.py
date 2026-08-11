@@ -3,18 +3,10 @@ from utils import *
 
 # The three parameters below are customizable. Users manually set which experiment they wish to process, the way they wish to view the data, and the way the SME is created.
 
-EXPERIMENT = 'ltpFR' # ['ltpFR', 'ltpFR2']
+EXPERIMENT = 'ltpFR2' # ['ltpFR', 'ltpFR2']
+
 ALL_EXPERIMENTS = ['ltpFR', 'ltpFR2']
 NUM_ALL_EXPERIMENTS = len(ALL_EXPERIMENTS)
-
-## IMPORTANT - Bipolar stuff idk
-IS_BIPOLAR = False
-
-## IMPORTANT - This parameter decides whether the sme generated is item-based (normal) or tile based (as done in the paper)
-SME_SETTING = 'TILE'
-
-## IMPORTANT - Keep this as heatmap. There is another option for TOPOPLOT but I have not tested that in a minute
-SME_PRESENTATION = 'HEATMAP'
 
 # Modify settings based on experiment.
 # SESSIONS_PER_SUBJECT stores the sessions each subject has completed. This will, of course, vary subject by subject.
@@ -24,10 +16,8 @@ if EXPERIMENT == 'ltpFR2':
     SUBJECTS = fetch_subjects(EXPERIMENT, SESSIONS_PER_SUBJECT, thresh=16)
     
 if EXPERIMENT == 'ltpFR':
-    VALID_SESSIONS = np.array([0, 1, 2, 3, 4, 5, 6, 14, 15, 16, 17, 18, 19])
+    VALID_SESSIONS = np.array([0, 1, 2, 3, 4, 5, 6])
     SESSIONS_PER_SUBJECT = fetch_sessions_per_subject(EXPERIMENT, VALID_SESSIONS)
-    #SUBJECTS = fetch_subjects(EXPERIMENT, SESSIONS_PER_SUBJECT, thresh=7)
-    
     SUBJECTS = np.array(['LTP100', 'LTP101', 'LTP102', 'LTP103', 'LTP104',
        'LTP106', 'LTP107', 'LTP108', 'LTP109', 'LTP110', 'LTP111',
        'LTP112', 'LTP113', 'LTP114', 'LTP115', 'LTP116', 'LTP117',
@@ -76,13 +66,14 @@ REL_START = -1 * SIGNAL_BUFFER
 REL_STOP = SIGNAL_DURATION + SIGNAL_BUFFER
 
 # Frequencies to be used in the final time-frequency decomposition
-
-THETA_BAND = np.linspace(2, 7, 6)
-ALPHA_BAND = np.linspace(8, 12, 5)
+THETA_BAND = np.linspace(3, 5, 3)
+ALPHA_BAND = np.linspace(10, 12, 3)
 GAMMA_BAND = np.linspace(40, 128, 23)
 
-FREQS = np.concatenate((THETA_BAND, ALPHA_BAND, GAMMA_BAND))
+FREQS = np.logspace(start=1.0, stop=7.0, num=48, base=2) #np.concatenate((THETA_BAND, ALPHA_BAND, GAMMA_BAND))
 NUM_FREQS = FREQS.size
+NUM_UNCONSOLIDATED_SME_FREQS = NUM_FREQS
+UNCONSOLIDATED_SME_FREQS = FREQS
 
 # Morlet wavelet parameters
 w = 6.
@@ -110,6 +101,8 @@ BIOSEMI_TO_HYDROCEL_MAP = CMLTools.JSLoad('BIOSEMI_TO_HYDROCEL_MAP')
 
 # Eight principle ROIS (regions of interest)
 
+ROI_NAMES = ['Ant.', 'Post.'] # We only observe ROIs at anterior/posterior granularity
+
 LAI = ['E23', 'E26', 'E27', 'E33', 'E34', 'E39', 'E40']
 LAS = ['E12', 'E13', 'E19', 'E20', 'E24', 'E28', 'E29']
 
@@ -122,29 +115,14 @@ LPS = ['E37', 'E42', 'E52', 'E53', 'E54', 'E60', 'E61']
 RPI = ['E84', 'E89', 'E90', 'E91', 'E95', 'E96', 'E97']
 RPS = ['E78', 'E79', 'E85', 'E86', 'E87', 'E92', 'E93']
 
-## IMPORTANT - Decided to customize frequency consolidation by toggling this parameter.
-## Make sure to change it here, as desired.
-
-CONSOLIDATED_SME_FREQS = np.array([0, 1, 2])
-NUM_CONSOLIDATED_SME_FREQS = CONSOLIDATED_SME_FREQS.size
-
-UNCONSOLIDATED_SME_FREQS = np.concatenate((THETA_BAND, ALPHA_BAND, GAMMA_BAND))
-NUM_UNCONSOLIDATED_SME_FREQS = UNCONSOLIDATED_SME_FREQS.size
-
-CONSOLIDATED_ROI_NAMES = ['Ant.', 'Post.'] # We only observe ROIs at anterior/posterior granularity
-
 # We plot SMEs with regions of interest; topoplots necessitate keeping channels separate, while heatmaps allow us to consolidate the channels in the specified ROIs
-CONSOLIDATED_ROIS = [np.concatenate((LAI, RAI)), np.concatenate((LPS, RPS))]
-NUM_CONSOLIDATED_ROIS = 2
-CONSOLIDATED_ROI_CHANNELS = [[np.where(HYDROCEL_CHANNEL_NAMES == channel)[0][0] for channel in region] for region in CONSOLIDATED_ROIS]
-    
-CONSOLIDATED_ROI_FREQ_PAIR_NAMES = np.array(['Ant.\nTheta', 'Post.\nTheta', 'Ant.\nAlpha', 'Post.\nAlpha', 'Ant.\nGamma', 'Post.\nGamma'])
-SEPARATED_CONSOLIDATED_ROI_FREQ_PAIR_NAMES = [['Ant.\nTheta', 'Post.\nTheta'], ['Ant.\nAlpha', 'Post.\nAlpha'], ['Ant.\nGamma', 'Post.\nGamma']]
+ROIS = [LAI, RAI, LAS, RAS, LPS, RPS, LPI, RPI]
+NUM_ROIS = 8
+ROI_CHANNELS = [[np.where(HYDROCEL_CHANNEL_NAMES == channel)[0][0] for channel in region] for region in ROIS]
+UNCONSOLIDATED_ROI_CHANNELS = ROI_CHANNELS
+NUM_UNCONSOLIDATED_ROIS = NUM_ROIS
+UNCONSOLIDATED_ROI_NAMES = ['LAI', 'RAI', 'LAS', 'RAS', 'LPS', 'RPS', 'LPI', 'RPI']
 
 
-UNCONSOLIDATED_ROI_NAMES = ['LAI', 'RAI', 'LAS', 'RAS', 'LPS', 'RPS', 'LPI', 'RPI'] 
-
-# We plot SMEs with regions of interest; topoplots necessitate keeping channels separate, while heatmaps allow us to consolidate the channels in the specified ROIs
-UNCONSOLIDATED_ROIS = [LAI, RAI, LAS, RAS, LPS, RPS, LPI, RPI]
-NUM_UNCONSOLIDATED_ROIS = 8
-UNCONSOLIDATED_ROI_CHANNELS = [[np.where(HYDROCEL_CHANNEL_NAMES == channel)[0][0] for channel in region] for region in UNCONSOLIDATED_ROIS]
+ROI_FREQ_PAIR_NAMES = ['Ant.\nTheta', 'Post.\nTheta', 'Ant.\nAlpha', 'Post.\nAlpha', 'Ant.\nGamma', 'Post.\nGamma']
+SEPARATED_ROI_FREQ_PAIR_NAMES = [['Ant.\nTheta', 'Post.\nTheta'], ['Ant.\nAlpha', 'Post.\nAlpha'], ['Ant.\nGamma', 'Post.\nGamma']]
