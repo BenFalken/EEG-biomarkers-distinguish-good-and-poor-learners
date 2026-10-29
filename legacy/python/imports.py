@@ -37,7 +37,6 @@ import os, mne, slurm
 from random import randint
 from os.path import exists
 import pingouin as pg
-import ptsa_mne_convert
 
 # Prevent Warning Messages
 import traceback

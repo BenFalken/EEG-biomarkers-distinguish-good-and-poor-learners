@@ -1,0 +1,1024 @@
+{
+  "input": {
+    "file": "powers_ltpFR2_FULL_FINAL.csv",
+    "sha256": "3eba5e77431858d1bd6d5a7b27a96870e7a0d778057de86ee481abe31e4b1797",
+    "source": "trial-level power table from the legacy pipeline (PEERS Experiment 4 / ltpFR2, OpenNeuro ds004395)"
+  },
+  "frequencies_hz": [
+    2.0,
+    2.1850398244491656,
+    2.38719951721442,
+    2.6080630070096644,
+    2.8493607674943795,
+    3.1129833755991294,
+    3.4009963242661465,
+    3.715656205663379,
+    4.05942839166808,
+    4.43500635014719,
+    4.845332748378275,
+    5.293622508957129,
+    5.78338799883592,
+    6.3184665488489244,
+    6.903050519342389,
+    7.541720147473807,
+    8.23947943354045,
+    9.001795347507867,
+    9.834640662922952,
+    10.744540753816896,
+    11.738624721253487,
+    12.824681250101177,
+    14.01121963366879,
+    15.307536444335177,
+    16.723788372539673,
+    18.271071804829543,
+    19.961509764461418,
+    21.80834689573954,
+    23.826053236296612,
+    26.030437590377012,
+    28.43877139140617,
+    31.069924024314044,
+    33.94451066786803,
+    37.0850538153656,
+    40.51615973920715,
+    44.26471128195576,
+    48.36007848440881,
+    52.83434870096024,
+    57.72257800521608,
+    63.0630658556353,
+    68.89765517321176,
+    75.27206018231688,
+    82.23622458334835,
+    89.84471286348081,
+    98.15713781145288,
+    107.23862758598479,
+    117.16033599732481,
+    128.0
+  ],
+  "band_frequency_counts": {
+    "theta": 6,
+    "alpha": 2,
+    "gamma": 14
+  },
+  "band_frequencies": {
+    "theta": [
+      3.1129833755991294,
+      3.4009963242661465,
+      3.715656205663379,
+      4.05942839166808,
+      4.43500635014719,
+      4.845332748378275
+    ],
+    "alpha": [
+      10.744540753816896,
+      11.738624721253487
+    ],
+    "gamma": [
+      40.51615973920715,
+      44.26471128195576,
+      48.36007848440881,
+      52.83434870096024,
+      57.72257800521608,
+      63.0630658556353,
+      68.89765517321176,
+      75.27206018231688,
+      82.23622458334835,
+      89.84471286348081,
+      98.15713781145288,
+      107.23862758598479,
+      117.16033599732481,
+      128.0
+    ]
+  },
+  "event_accounting": {
+    "n_rows_in_file": 1296192,
+    "n_participants_in_file": 98,
+    "n_sessions_in_file": 2251,
+    "sessions_per_participant": {
+      "count": 98.0,
+      "mean": 22.96938775510204,
+      "std": 2.058194993580806,
+      "min": 12.0,
+      "25%": 23.0,
+      "50%": 24.0,
+      "75%": 24.0,
+      "max": 24.0
+    },
+    "n_sessions_not_576_rows": 1,
+    "n_rows_all_power_nan_dropped": 45197,
+    "n_rows_all_power_nan_labelled_recalled": 0,
+    "n_sessions_entirely_nan": 63,
+    "n_rows_partial_nan_retained": 14707,
+    "n_events_retained": 1250995,
+    "n_sessions_with_retained_events": 2188,
+    "n_participants_retained": 98,
+    "n_missing_by_measure": {
+      "anterior_theta": 0,
+      "posterior_alpha": 0,
+      "posterior_gamma": 3737
+    },
+    "recall_rate_source": "Subject_Recall",
+    "recall_rate_Subject_Recall_vs_analyzed_events": {
+      "r": 0.9959628096101633,
+      "max_abs_diff": 0.12046697028057463
+    },
+    "frequencies_hz": [
+      2.0,
+      2.1850398244491656,
+      2.38719951721442,
+      2.6080630070096644,
+      2.8493607674943795,
+      3.1129833755991294,
+      3.4009963242661465,
+      3.715656205663379,
+      4.05942839166808,
+      4.43500635014719,
+      4.845332748378275,
+      5.293622508957129,
+      5.78338799883592,
+      6.3184665488489244,
+      6.903050519342389,
+      7.541720147473807,
+      8.23947943354045,
+      9.001795347507867,
+      9.834640662922952,
+      10.744540753816896,
+      11.738624721253487,
+      12.824681250101177,
+      14.01121963366879,
+      15.307536444335177,
+      16.723788372539673,
+      18.271071804829543,
+      19.961509764461418,
+      21.80834689573954,
+      23.826053236296612,
+      26.030437590377012,
+      28.43877139140617,
+      31.069924024314044,
+      33.94451066786803,
+      37.0850538153656,
+      40.51615973920715,
+      44.26471128195576,
+      48.36007848440881,
+      52.83434870096024,
+      57.72257800521608,
+      63.0630658556353,
+      68.89765517321176,
+      75.27206018231688,
+      82.23622458334835,
+      89.84471286348081,
+      98.15713781145288,
+      107.23862758598479,
+      117.16033599732481,
+      128.0
+    ],
+    "band_frequencies_hz": {
+      "theta": [
+        3.1129833755991294,
+        3.4009963242661465,
+        3.715656205663379,
+        4.05942839166808,
+        4.43500635014719,
+        4.845332748378275
+      ],
+      "alpha": [
+        10.744540753816896,
+        11.738624721253487
+      ],
+      "gamma": [
+        40.51615973920715,
+        44.26471128195576,
+        48.36007848440881,
+        52.83434870096024,
+        57.72257800521608,
+        63.0630658556353,
+        68.89765517321176,
+        75.27206018231688,
+        82.23622458334835,
+        89.84471286348081,
+        98.15713781145288,
+        107.23862758598479,
+        117.16033599732481,
+        128.0
+      ]
+    },
+    "input_file": "powers_ltpFR2_FULL_FINAL.csv",
+    "input_sha256": "3eba5e77431858d1bd6d5a7b27a96870e7a0d778057de86ee481abe31e4b1797"
+  },
+  "descriptives": {
+    "recall_probability_across_participants": {
+      "M": 0.49786672730588394,
+      "SD": 0.19316656835439236,
+      "min": 0.1633391203703702,
+      "max": 0.9599971064814816,
+      "n": 98
+    },
+    "analyzed_events": {
+      "n_events": 1250995,
+      "n_recalled": 617595,
+      "n_not_recalled": 633400,
+      "events_per_participant": {
+        "M": 12765.255102040815,
+        "SD": 1530.522115018705,
+        "min": 6336,
+        "max": 13824
+      },
+      "sessions_per_participant": {
+        "M": 22.3265306122449,
+        "SD": 2.662358888198338,
+        "min": 11,
+        "max": 24,
+        "n_with_24": 35
+      }
+    }
+  },
+  "stats": {
+    "n_events_modelled": 1250995,
+    "n_participants": 98,
+    "A1": {
+      "tests": {
+        "LAI-RAI_theta": {
+          "pair": "LAI-RAI",
+          "band": "theta",
+          "n": 98,
+          "mean_diff": 2.13885637098788e-06,
+          "sd_diff": 0.000252892429168147,
+          "t": 0.0837257085329983,
+          "df": 97,
+          "p": 0.933447064045744,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LAI-RAI_alpha": {
+          "pair": "LAI-RAI",
+          "band": "alpha",
+          "n": 98,
+          "mean_diff": 2.90506981287527e-05,
+          "sd_diff": 0.000349372431175955,
+          "t": 0.823153784809606,
+          "df": 97,
+          "p": 0.412439700595169,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LAI-RAI_gamma": {
+          "pair": "LAI-RAI",
+          "band": "gamma",
+          "n": 98,
+          "mean_diff": 9.17200372309345e-05,
+          "sd_diff": 0.000636466470352419,
+          "t": 1.42659839355042,
+          "df": 97,
+          "p": 0.156906513551704,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LAS-RAS_theta": {
+          "pair": "LAS-RAS",
+          "band": "theta",
+          "n": 98,
+          "mean_diff": -1.64873220732492e-05,
+          "sd_diff": 0.000373806065865337,
+          "t": -0.436633260630968,
+          "df": 97,
+          "p": 0.663347729397076,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LAS-RAS_alpha": {
+          "pair": "LAS-RAS",
+          "band": "alpha",
+          "n": 98,
+          "mean_diff": 6.48434522485463e-06,
+          "sd_diff": 0.000334187074568371,
+          "t": 0.192083259963298,
+          "df": 97,
+          "p": 0.84807853695645,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LAS-RAS_gamma": {
+          "pair": "LAS-RAS",
+          "band": "gamma",
+          "n": 98,
+          "mean_diff": -8.15754911104339e-06,
+          "sd_diff": 0.000240990214996467,
+          "t": -0.33509914965269,
+          "df": 97,
+          "p": 0.738273893457189,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LPS-RPS_theta": {
+          "pair": "LPS-RPS",
+          "band": "theta",
+          "n": 98,
+          "mean_diff": -2.83183185853629e-05,
+          "sd_diff": 0.000596008932538317,
+          "t": -0.470357130815541,
+          "df": 97,
+          "p": 0.639155764580577,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LPS-RPS_alpha": {
+          "pair": "LPS-RPS",
+          "band": "alpha",
+          "n": 98,
+          "mean_diff": 2.14536500451442e-05,
+          "sd_diff": 0.000602016565719184,
+          "t": 0.352781488230358,
+          "df": 97,
+          "p": 0.725017694101959,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LPS-RPS_gamma": {
+          "pair": "LPS-RPS",
+          "band": "gamma",
+          "n": 98,
+          "mean_diff": 7.54632163875314e-06,
+          "sd_diff": 0.000468838718562397,
+          "t": 0.159340024394631,
+          "df": 97,
+          "p": 0.873732296426727,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LPI-RPI_theta": {
+          "pair": "LPI-RPI",
+          "band": "theta",
+          "n": 98,
+          "mean_diff": 2.27102765552428e-05,
+          "sd_diff": 0.000471279569426727,
+          "t": 0.47704225337235,
+          "df": 97,
+          "p": 0.634405059594244,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LPI-RPI_alpha": {
+          "pair": "LPI-RPI",
+          "band": "alpha",
+          "n": 98,
+          "mean_diff": 6.73568655835518e-05,
+          "sd_diff": 0.00066313627442226,
+          "t": 1.00552326197407,
+          "df": 97,
+          "p": 0.317146738235126,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        },
+        "LPI-RPI_gamma": {
+          "pair": "LPI-RPI",
+          "band": "gamma",
+          "n": 98,
+          "mean_diff": 7.14441757811594e-05,
+          "sd_diff": 0.000546601476419242,
+          "t": 1.29392489209728,
+          "df": 97,
+          "p": 0.19876376494218,
+          "p_fdr": 0.933447064045744,
+          "fdr_family": "A1_hemispheric_symmetry",
+          "fdr_family_size": 12
+        }
+      },
+      "min_p": 0.156906513551704,
+      "min_p_fdr": 0.933447064045744,
+      "max_abs_mean_diff": 9.17200372309345e-05
+    },
+    "A2": {
+      "anterior_theta": {
+        "term": "Recalled",
+        "beta": 0.0333175678003341,
+        "se": 0.00104727226933604,
+        "t": 31.8136637203782,
+        "df_t": 8187.2958891632,
+        "ci95_low": 0.0312646483788983,
+        "ci95_high": 0.0353704872217699,
+        "F": 1012.10919931331,
+        "df_num": 1,
+        "df_den": 8187.2958891632,
+        "p": 1.60982041598626e-209,
+        "n_events": 1250995,
+        "diagnostics": {
+          "singular": false,
+          "warnings": [],
+          "optimizer_code": 0
+        },
+        "p_fdr": 2.41473062397939e-209,
+        "fdr_family": "A2_group_SME",
+        "fdr_family_size": 3
+      },
+      "posterior_alpha": {
+        "term": "Recalled",
+        "beta": -0.0603925094014198,
+        "se": 0.00142990157170937,
+        "t": -42.2354311627365,
+        "df_t": 28813.5843125002,
+        "ci95_low": -0.0631951827144885,
+        "ci95_high": -0.057589836088351,
+        "F": 1783.83164550225,
+        "df_num": 1,
+        "df_den": 28813.5843125002,
+        "p": 0,
+        "n_events": 1250995,
+        "diagnostics": {
+          "singular": false,
+          "warnings": [],
+          "optimizer_code": 0
+        },
+        "p_fdr": 0,
+        "fdr_family": "A2_group_SME",
+        "fdr_family_size": 3
+      },
+      "posterior_gamma": {
+        "term": "Recalled",
+        "beta": -0.00107626206736713,
+        "se": 0.00123469480131955,
+        "t": -0.871682675116878,
+        "df_t": 1247239.51666566,
+        "ci95_low": -0.0034962217582655,
+        "ci95_high": 0.00134369762353124,
+        "F": 0.759830686098917,
+        "df_num": 1,
+        "df_den": 1247239.51666566,
+        "p": 0.383381681979397,
+        "n_events": 1247258,
+        "diagnostics": {
+          "singular": true,
+          "warnings": "boundary (singular) fit: see help('isSingular')",
+          "optimizer_code": 0
+        },
+        "p_fdr": 0.383381681979397,
+        "fdr_family": "A2_group_SME",
+        "fdr_family_size": 3
+      }
+    },
+    "A2_session_LRT": {
+      "anterior_theta (1 | Session)": {
+        "measure": "anterior_theta",
+        "added_term": "(1 | Session)",
+        "chisq": 0,
+        "df": 1,
+        "p": 1,
+        "logLik_base": -1052013.26325544,
+        "logLik_session": -1052013.26325546,
+        "session_variance": 0,
+        "diagnostics": {
+          "singular": true,
+          "warnings": "boundary (singular) fit: see help('isSingular')",
+          "optimizer_code": 0
+        },
+        "p_fdr": 1,
+        "fdr_family": "A2_session_LRT (1 | Session)",
+        "fdr_family_size": 3
+      },
+      "anterior_theta (1 | Participant:Session)": {
+        "measure": "anterior_theta",
+        "added_term": "(1 | Participant:Session)",
+        "chisq": 6.10016286373138e-08,
+        "df": 1,
+        "p": 0.999802934421708,
+        "logLik_base": -1052013.26325544,
+        "logLik_session": -1052013.26325541,
+        "session_variance": 0,
+        "diagnostics": {
+          "singular": true,
+          "warnings": "boundary (singular) fit: see help('isSingular')",
+          "optimizer_code": 0
+        },
+        "p_fdr": 0.999802934421708,
+        "fdr_family": "A2_session_LRT (1 | Participant:Session)",
+        "fdr_family_size": 3
+      },
+      "posterior_alpha (1 | Session)": {
+        "measure": "posterior_alpha",
+        "added_term": "(1 | Session)",
+        "chisq": 1.91526487469673e-06,
+        "df": 1,
+        "p": 0.998895783214161,
+        "logLik_base": -1411724.90080515,
+        "logLik_session": -1411724.90080419,
+        "session_variance": 0,
+        "diagnostics": {
+          "singular": true,
+          "warnings": "boundary (singular) fit: see help('isSingular')",
+          "optimizer_code": 0
+        },
+        "p_fdr": 1,
+        "fdr_family": "A2_session_LRT (1 | Session)",
+        "fdr_family_size": 3
+      },
+      "posterior_alpha (1 | Participant:Session)": {
+        "measure": "posterior_alpha",
+        "added_term": "(1 | Participant:Session)",
+        "chisq": 2.48989090323448e-06,
+        "df": 1,
+        "p": 0.998740987504251,
+        "logLik_base": -1411724.90080515,
+        "logLik_session": -1411724.9008039,
+        "session_variance": 0,
+        "diagnostics": {
+          "singular": true,
+          "warnings": "boundary (singular) fit: see help('isSingular')",
+          "optimizer_code": 0
+        },
+        "p_fdr": 0.999802934421708,
+        "fdr_family": "A2_session_LRT (1 | Participant:Session)",
+        "fdr_family_size": 3
+      },
+      "posterior_gamma (1 | Session)": {
+        "measure": "posterior_gamma",
+        "added_term": "(1 | Session)",
+        "chisq": 0,
+        "df": 1,
+        "p": 1,
+        "logLik_base": -1293353.31981604,
+        "logLik_session": -1293353.31985465,
+        "session_variance": 0,
+        "diagnostics": {
+          "singular": true,
+          "warnings": "boundary (singular) fit: see help('isSingular')",
+          "optimizer_code": 0
+        },
+        "p_fdr": 1,
+        "fdr_family": "A2_session_LRT (1 | Session)",
+        "fdr_family_size": 3
+      },
+      "posterior_gamma (1 | Participant:Session)": {
+        "measure": "posterior_gamma",
+        "added_term": "(1 | Participant:Session)",
+        "chisq": 1.49928964674473e-05,
+        "df": 1,
+        "p": 0.996910545900141,
+        "logLik_base": -1293353.31981604,
+        "logLik_session": -1293353.31980855,
+        "session_variance": 0,
+        "diagnostics": {
+          "singular": true,
+          "warnings": "boundary (singular) fit: see help('isSingular')",
+          "optimizer_code": 0
+        },
+        "p_fdr": 0.999802934421708,
+        "fdr_family": "A2_session_LRT (1 | Participant:Session)",
+        "fdr_family_size": 3
+      }
+    },
+    "A3": {
+      "anterior_theta": {
+        "term": "Recalled:MeanParticipantRecallRate",
+        "beta": -0.145120571861477,
+        "se": 0.0295003838464089,
+        "t": -4.91927741066133,
+        "df_t": 97.1396090555374,
+        "ci95_low": -0.203669604998817,
+        "ci95_high": -0.0865715387241379,
+        "F": 24.1992902430428,
+        "df_num": 1,
+        "df_den": 97.1396090555374,
+        "p": 3.54069988363939e-06,
+        "main_effect_recalled": {
+          "term": "Recalled",
+          "beta": 0.10888310286251,
+          "se": 0.015724356308037,
+          "t": 6.92448712872641,
+          "df_t": 96.7020590937212,
+          "ci95_low": 0.0776733939495725,
+          "ci95_high": 0.140092811775447,
+          "F": 47.9485219958977,
+          "df_num": 1,
+          "df_den": 96.7020590937212,
+          "p": 4.82568581018234e-10,
+          "p_fdr": 1.4477057430547e-09,
+          "fdr_family": "A3_main_effect_recalled",
+          "fdr_family_size": 3
+        },
+        "main_effect_recall_rate": {
+          "term": "MeanParticipantRecallRate",
+          "beta": 0.0389327961208966,
+          "se": 0.0147451949986233,
+          "t": 2.64037173632032,
+          "df_t": 99.1442021692218,
+          "ci95_low": 0.00967565667069912,
+          "ci95_high": 0.068189935571094,
+          "F": 6.97156290595916,
+          "df_num": 1,
+          "df_den": 99.1442021692218,
+          "p": 0.00962147083933219,
+          "p_fdr": 0.027020565920621,
+          "fdr_family": "A3_main_effect_recall_rate",
+          "fdr_family_size": 3
+        },
+        "recall_rate_scale": "raw proportion (0-1), not centred",
+        "n_events": 1250995,
+        "diagnostics": {
+          "singular": false,
+          "warnings": [],
+          "optimizer_code": 0
+        },
+        "p_fdr": 1.06220996509182e-05,
+        "fdr_family": "A3_SME_x_recall_rate",
+        "fdr_family_size": 3
+      },
+      "posterior_alpha": {
+        "term": "Recalled:MeanParticipantRecallRate",
+        "beta": 0.107457187364031,
+        "se": 0.0347481580458139,
+        "t": 3.09245707995093,
+        "df_t": 96.5391856555718,
+        "ci95_low": 0.0384875548019103,
+        "ci95_high": 0.176426819926152,
+        "F": 9.56329079133865,
+        "df_num": 1,
+        "df_den": 96.5391856555718,
+        "p": 0.0025955168713788,
+        "main_effect_recalled": {
+          "term": "Recalled",
+          "beta": -0.1159018166839,
+          "se": 0.0185197220981106,
+          "t": -6.25829135393584,
+          "df_t": 96.084509618135,
+          "ci95_low": -0.152662761873937,
+          "ci95_high": -0.0791408714938634,
+          "F": 39.1662106707481,
+          "df_num": 1,
+          "df_den": 96.084509618135,
+          "p": 1.08322413275757e-08,
+          "p_fdr": 1.62483619913636e-08,
+          "fdr_family": "A3_main_effect_recalled",
+          "fdr_family_size": 3
+        },
+        "main_effect_recall_rate": {
+          "term": "MeanParticipantRecallRate",
+          "beta": 0.00508161310885568,
+          "se": 0.0172195027353811,
+          "t": 0.29510800555317,
+          "df_t": 97.8802917597638,
+          "ci95_low": -0.0290904519971511,
+          "ci95_high": 0.0392536782148624,
+          "F": 0.0870887349415699,
+          "df_num": 1,
+          "df_den": 97.8802917597638,
+          "p": 0.768536431613263,
+          "p_fdr": 0.768536431613263,
+          "fdr_family": "A3_main_effect_recall_rate",
+          "fdr_family_size": 3
+        },
+        "recall_rate_scale": "raw proportion (0-1), not centred",
+        "n_events": 1250995,
+        "diagnostics": {
+          "singular": false,
+          "warnings": [],
+          "optimizer_code": 0
+        },
+        "p_fdr": 0.0038932753070682,
+        "fdr_family": "A3_SME_x_recall_rate",
+        "fdr_family_size": 3
+      },
+      "posterior_gamma": {
+        "term": "Recalled:MeanParticipantRecallRate",
+        "beta": -0.0526924308366766,
+        "se": 0.0230301405096442,
+        "t": -2.28797695848234,
+        "df_t": 94.3537181146849,
+        "ci95_low": -0.0984170799628913,
+        "ci95_high": -0.00696778171046192,
+        "F": 5.23483856254609,
+        "df_num": 1,
+        "df_den": 94.3537181146849,
+        "p": 0.0243718556361625,
+        "main_effect_recalled": {
+          "term": "Recalled",
+          "beta": 0.0249942341165922,
+          "se": 0.0122761092922961,
+          "t": 2.03600615809745,
+          "df_t": 94.0982238150552,
+          "ci95_low": 0.000620063037863904,
+          "ci95_high": 0.0493684051953205,
+          "F": 4.14532107581076,
+          "df_num": 1,
+          "df_den": 94.0982238150552,
+          "p": 0.0445606653222003,
+          "p_fdr": 0.0445606653222003,
+          "fdr_family": "A3_main_effect_recalled",
+          "fdr_family_size": 3
+        },
+        "main_effect_recall_rate": {
+          "term": "MeanParticipantRecallRate",
+          "beta": 0.0301397461749366,
+          "se": 0.0125160158567123,
+          "t": 2.40809427856171,
+          "df_t": 92.7717675189397,
+          "ci95_low": 0.00528461332700014,
+          "ci95_high": 0.054994879022873,
+          "F": 5.79891805444164,
+          "df_num": 1,
+          "df_den": 92.7717675189397,
+          "p": 0.0180137106137473,
+          "p_fdr": 0.027020565920621,
+          "fdr_family": "A3_main_effect_recall_rate",
+          "fdr_family_size": 3
+        },
+        "recall_rate_scale": "raw proportion (0-1), not centred",
+        "n_events": 1247258,
+        "diagnostics": {
+          "singular": false,
+          "warnings": "Model is nearly unidentifiable: very large eigenvalue\n - Rescale variables?",
+          "optimizer_code": 0
+        },
+        "p_fdr": 0.0243718556361625,
+        "fdr_family": "A3_SME_x_recall_rate",
+        "fdr_family_size": 3
+      }
+    },
+    "A5": {
+      "anterior_theta": {
+        "measure": "anterior_theta",
+        "n": 98,
+        "r": -0.107230847944149,
+        "df": 96,
+        "t": -1.05673643223586,
+        "ci95_low": -0.299283807585658,
+        "ci95_high": 0.0931723332557694,
+        "ci_method": "Fisher z",
+        "p": 0.29328389438801,
+        "p_fdr": 0.29328389438801,
+        "fdr_family": "A5_variability_correlation",
+        "fdr_family_size": 3
+      },
+      "posterior_alpha": {
+        "measure": "posterior_alpha",
+        "n": 98,
+        "r": -0.163285639261299,
+        "df": 96,
+        "t": -1.62163015805359,
+        "ci95_low": -0.350355160115771,
+        "ci95_high": 0.0363115993154866,
+        "ci_method": "Fisher z",
+        "p": 0.108162488793077,
+        "p_fdr": 0.29328389438801,
+        "fdr_family": "A5_variability_correlation",
+        "fdr_family_size": 3
+      },
+      "posterior_gamma": {
+        "measure": "posterior_gamma",
+        "n": 98,
+        "r": -0.12781493838575,
+        "df": 96,
+        "t": -1.26268199618871,
+        "ci95_low": -0.318166639739796,
+        "ci95_high": 0.0724430698880065,
+        "ci_method": "Fisher z",
+        "p": 0.209762011508365,
+        "p_fdr": 0.29328389438801,
+        "fdr_family": "A5_variability_correlation",
+        "fdr_family_size": 3
+      }
+    },
+    "A4": {
+      "anterior_theta": {
+        "quartiles": [
+          {
+            "measure": "anterior_theta",
+            "Quartile": 1,
+            "n": 25,
+            "mean_t": 6.33775901823442,
+            "sd_t": 5.92652470037317,
+            "ci95_low": 3.89140985732378,
+            "ci95_high": 8.78410817914505,
+            "recall_rate_min": 0.16333912037037,
+            "recall_rate_max": 0.327256944444444
+          },
+          {
+            "measure": "anterior_theta",
+            "Quartile": 2,
+            "n": 25,
+            "mean_t": 5.89674736992505,
+            "sd_t": 5.09976434168245,
+            "ci95_low": 3.79166811203699,
+            "ci95_high": 8.00182662781311,
+            "recall_rate_min": 0.344039351851852,
+            "recall_rate_max": 0.493995949074074
+          },
+          {
+            "measure": "anterior_theta",
+            "Quartile": 3,
+            "n": 24,
+            "mean_t": 0.712634943882384,
+            "sd_t": 5.06931899629585,
+            "ci95_low": -1.42795073365019,
+            "ci95_high": 2.85322062141496,
+            "recall_rate_min": 0.520399305555555,
+            "recall_rate_max": 0.647280092592593
+          },
+          {
+            "measure": "anterior_theta",
+            "Quartile": 4,
+            "n": 24,
+            "mean_t": 0.583274789070427,
+            "sd_t": 5.08953079349349,
+            "ci95_low": -1.56584558190521,
+            "ci95_high": 2.73239516004607,
+            "recall_rate_min": 0.647352430555556,
+            "recall_rate_max": 0.959997106481482
+          }
+        ],
+        "best_fit_line": {
+          "slope": -2.24475651135346,
+          "intercept": 8.99449530866173,
+          "method": "OLS of the four quartile means of participant t on quartile index (1-4); this is the line drawn in Figure 3"
+        },
+        "participant_level_slope": {
+          "slope": -2.24522946285591,
+          "se": 0.48557266703715,
+          "method": "OLS of participant t on quartile index (1-4), all participants"
+        }
+      },
+      "posterior_alpha": {
+        "quartiles": [
+          {
+            "measure": "posterior_alpha",
+            "Quartile": 1,
+            "n": 25,
+            "mean_t": -6.0524909352121,
+            "sd_t": 5.57342880090058,
+            "ci95_low": -8.35308927231508,
+            "ci95_high": -3.75189259810912,
+            "recall_rate_min": 0.16333912037037,
+            "recall_rate_max": 0.327256944444444
+          },
+          {
+            "measure": "posterior_alpha",
+            "Quartile": 2,
+            "n": 25,
+            "mean_t": -4.35021182217783,
+            "sd_t": 4.12354398022821,
+            "ci95_low": -6.05232712009841,
+            "ci95_high": -2.64809652425725,
+            "recall_rate_min": 0.344039351851852,
+            "recall_rate_max": 0.493995949074074
+          },
+          {
+            "measure": "posterior_alpha",
+            "Quartile": 3,
+            "n": 24,
+            "mean_t": -5.48143146583905,
+            "sd_t": 4.32679160720967,
+            "ci95_low": -7.30847532534539,
+            "ci95_high": -3.65438760633271,
+            "recall_rate_min": 0.520399305555555,
+            "recall_rate_max": 0.647280092592593
+          },
+          {
+            "measure": "posterior_alpha",
+            "Quartile": 4,
+            "n": 24,
+            "mean_t": -1.4322856960456,
+            "sd_t": 4.46203303877113,
+            "ci95_low": -3.31643700363737,
+            "ci95_high": 0.451865611546179,
+            "recall_rate_min": 0.647352430555556,
+            "recall_rate_max": 0.959997106481482
+          }
+        ],
+        "best_fit_line": {
+          "slope": 1.27293960738383,
+          "intercept": -7.51145399827822,
+          "method": "OLS of the four quartile means of participant t on quartile index (1-4); this is the line drawn in Figure 3"
+        },
+        "participant_level_slope": {
+          "slope": 1.26828204049302,
+          "se": 0.427910792270322,
+          "method": "OLS of participant t on quartile index (1-4), all participants"
+        }
+      },
+      "posterior_gamma": {
+        "quartiles": [
+          {
+            "measure": "posterior_gamma",
+            "Quartile": 1,
+            "n": 25,
+            "mean_t": 0.762083308574146,
+            "sd_t": 3.5105136732983,
+            "ci95_low": -0.686985515605031,
+            "ci95_high": 2.21115213275332,
+            "recall_rate_min": 0.16333912037037,
+            "recall_rate_max": 0.327256944444444
+          },
+          {
+            "measure": "posterior_gamma",
+            "Quartile": 2,
+            "n": 25,
+            "mean_t": 0.54276769278636,
+            "sd_t": 3.77934638206181,
+            "ci95_low": -1.01726981957993,
+            "ci95_high": 2.10280520515265,
+            "recall_rate_min": 0.344039351851852,
+            "recall_rate_max": 0.493995949074074
+          },
+          {
+            "measure": "posterior_gamma",
+            "Quartile": 3,
+            "n": 24,
+            "mean_t": 0.167175916125751,
+            "sd_t": 3.86979421901962,
+            "ci95_low": -1.46689487055874,
+            "ci95_high": 1.80124670281024,
+            "recall_rate_min": 0.520399305555555,
+            "recall_rate_max": 0.647280092592593
+          },
+          {
+            "measure": "posterior_gamma",
+            "Quartile": 4,
+            "n": 24,
+            "mean_t": -1.58812990103709,
+            "sd_t": 3.18376894208013,
+            "ci95_low": -2.93251761918416,
+            "ci95_high": -0.24374218289002,
+            "recall_rate_min": 0.647352430555556,
+            "recall_rate_max": 0.959997106481482
+          }
+        ],
+        "best_fit_line": {
+          "slope": -0.742623140549431,
+          "intercept": 1.82753210548587,
+          "method": "OLS of the four quartile means of participant t on quartile index (1-4); this is the line drawn in Figure 3"
+        },
+        "participant_level_slope": {
+          "slope": -0.739507810797097,
+          "se": 0.323754339407542,
+          "method": "OLS of participant t on quartile index (1-4), all participants"
+        }
+      }
+    },
+    "figure2": {
+      "n_cells": 384,
+      "t_min": -10.9787274557471,
+      "t_max": 6.90616036739451,
+      "n_singular": 295,
+      "n_with_warnings": 326
+    }
+  },
+  "figures": {
+    "Figure_2": {
+      "files": [
+        "figures/Figure_2.pdf",
+        "figures/Figure_2.tif"
+      ],
+      "color_limit_abs_t": 11.0,
+      "tiff_check": {
+        "ok": true,
+        "mode": "RGB",
+        "dpi": [
+          600,
+          600
+        ],
+        "width_in": 6.875,
+        "height_in": 4.4
+      }
+    },
+    "Figure_3": {
+      "files": [
+        "figures/Figure_3.pdf",
+        "figures/Figure_3.tif"
+      ],
+      "tiff_check": {
+        "ok": true,
+        "mode": "RGB",
+        "dpi": [
+          600,
+          600
+        ],
+        "width_in": 6.875,
+        "height_in": 2.3
+      }
+    },
+    "Figure_4": {
+      "files": [
+        "figures/Figure_4.pdf",
+        "figures/Figure_4.tif"
+      ],
+      "tiff_check": {
+        "ok": true,
+        "mode": "RGB",
+        "dpi": [
+          600,
+          600
+        ],
+        "width_in": 3.25,
+        "height_in": 2.5
+      }
+    }
+  }
+}

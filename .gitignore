@@ -1,0 +1,8 @@
+config.toml
+derived/
+results/cache_fig2/
+results/stats_r.json
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

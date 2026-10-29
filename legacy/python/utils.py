@@ -1,17 +1,6 @@
 from imports import *
 
 # We load in the info objects for Hydrocel/Biosemi caps here, as they are needed in subsequent methods here
-'''
-if not os.path.exists('HYDROCEL_MONTAGE'):
-    HYDROCEL_DATA = mne.io.read_raw_fif('/protocols/ltp/subjects/LTP093/experiments/ltpFR2/sessions/0/ephys/current_processed/LTP093 20140902 0959.2_clean_raw.fif', preload=True, verbose=False)
-    HYDROCEL_INFO = HYDROCEL_DATA.info
-    pkl.dump(HYDROCEL_DATA.get_montage(), open('HYDROCEL_MONTAGE', 'wb'))
-    pkl.dump(HYDROCEL_INFO, open('HYDROCEL_INFO', 'wb'))
-else:
-    HYDROCEL_MONTAGE = pkl.load(open('HYDROCEL_MONTAGE', 'rb'))
-    HYDROCEL_INFO = pkl.load(open('HYDROCEL_INFO', 'rb'))
-'''
-
 if not os.path.exists('HYDROCEL_MONTAGE'):
     HYDROCEL_DATA = pkl.load(open('../data/hydrocel_cap_metadata', 'rb'))
     HYDROCEL_INFO = HYDROCEL_DATA['info']
@@ -21,15 +10,6 @@ if not os.path.exists('HYDROCEL_MONTAGE'):
 else:
     HYDROCEL_MONTAGE = pkl.load(open('HYDROCEL_MONTAGE', 'rb'))
     HYDROCEL_INFO = pkl.load(open('HYDROCEL_INFO', 'rb'))
-
-'''
-if not os.path.exists('BIOSEMI_INFO'):
-    BIOSEMI_DATA = mne.io.read_raw_fif('/protocols/ltp/subjects/LTP393/experiments/ltpFR2/sessions/0/ephys/current_processed/LTP393_session_0_clean_raw.fif', preload=True, verbose=False)
-    BIOSEMI_INFO = BIOSEMI_DATA.info
-    pkl.dump(BIOSEMI_INFO, open('BIOSEMI_INFO', 'wb'))
-else:
-    BIOSEMI_INFO = pkl.load(open('BIOSEMI_INFO', 'rb'))
-'''
 
 if not os.path.exists('BIOSEMI_INFO'):
     BIOSEMI_DATA = pkl.load(open('../data/biosemi_cap_metadata', 'rb'))
@@ -88,10 +68,6 @@ def fetch_events_data(subject, EXPERIMENT, session):
     evs = reader.load('events')
     word_evs = evs[evs['type'] == 'WORD']
     recalled = word_evs['recalled'].to_numpy()
-            
-    if EXPERIMENT == 'ltpFR':
-        word_evs = word_evs[word_evs['task'] == -1]
-        recalled = word_evs['recalled'].to_numpy()
     
     return reader, word_evs, recalled
 
@@ -120,19 +96,6 @@ def fetch_accuracies(EXPERIMENT, SUBJECTS, SESSIONS_PER_SUBJECT):
     
     CMLTools.JSSave(f'../data/{EXPERIMENT}_accuracies', accuracies)
     return accuracies
-
-def filter_mne(eeg_mne):
-    # Notch filter gamma
-    filt_data = mne.filter.notch_filter(eeg_mne.get_data(), Fs=eeg_mne.info['sfreq'], freqs=[60, 120], method='spectrum_fit')
-
-    eeg_filt = eeg_mne.copy()
-    eeg_filt.data = filt_data
-
-    # Set common average reference
-    eeg_filt.set_eeg_reference('average')
-    eeg_filt.filter(1,201, fir_design = 'firwin')
-    
-    return eeg_filt
 
 def map_biosemi_to_hydrocel(data, mapped_data, biosemi_to_hydrocel_map=None):
     '''If eeg data comes from biosemi cap, apply hashmap to reposition channels onto hydrocel montage'''

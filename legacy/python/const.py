@@ -1,50 +1,15 @@
 from imports import *
 from utils import *
 
-# The three parameters below are customizable. Users manually set which experiment they wish to process, the way they wish to view the data, and the way the SME is created.
+# LEGACY (superseded by pipeline/constants.py). The FREQS line below (48 log-spaced frequencies) is the grid
+# of the analysed table powers_ltpFR2_FULL_FINAL.csv. See DISCREPANCIES.md.
 
-EXPERIMENT = 'ltpFR2' # ['ltpFR', 'ltpFR2']
+EXPERIMENT = 'ltpFR2' # PEERS Experiment 4 only
 
-ALL_EXPERIMENTS = ['ltpFR', 'ltpFR2']
-NUM_ALL_EXPERIMENTS = len(ALL_EXPERIMENTS)
+VALID_SESSIONS = np.arange(24)
+SESSIONS_PER_SUBJECT = fetch_sessions_per_subject(EXPERIMENT, VALID_SESSIONS)
+SUBJECTS = fetch_subjects(EXPERIMENT, SESSIONS_PER_SUBJECT, thresh=16)
 
-# Modify settings based on experiment.
-# SESSIONS_PER_SUBJECT stores the sessions each subject has completed. This will, of course, vary subject by subject.
-if EXPERIMENT == 'ltpFR2':
-    VALID_SESSIONS = np.arange(24)
-    SESSIONS_PER_SUBJECT = fetch_sessions_per_subject(EXPERIMENT, VALID_SESSIONS)
-    SUBJECTS = fetch_subjects(EXPERIMENT, SESSIONS_PER_SUBJECT, thresh=16)
-    
-if EXPERIMENT == 'ltpFR':
-    VALID_SESSIONS = np.array([0, 1, 2, 3, 4, 5, 6])
-    SESSIONS_PER_SUBJECT = fetch_sessions_per_subject(EXPERIMENT, VALID_SESSIONS)
-    SUBJECTS = np.array(['LTP100', 'LTP101', 'LTP102', 'LTP103', 'LTP104',
-       'LTP106', 'LTP107', 'LTP108', 'LTP109', 'LTP110', 'LTP111',
-       'LTP112', 'LTP113', 'LTP114', 'LTP115', 'LTP116', 'LTP117',
-       'LTP118', 'LTP119', 'LTP120', 'LTP121', 'LTP122', 'LTP123',
-       'LTP124', 'LTP125', 'LTP127', 'LTP128', 'LTP129', 'LTP130',
-       'LTP131', 'LTP132', 'LTP133', 'LTP134', 'LTP135', 'LTP136',
-       'LTP137', 'LTP138', 'LTP139', 'LTP140', 'LTP141', 'LTP142',
-       'LTP143', 'LTP144', 'LTP145', 'LTP146', 'LTP147', 'LTP148',
-       'LTP149', 'LTP150', 'LTP151', 'LTP153', 'LTP155', 'LTP159',
-       'LTP161', 'LTP166', 'LTP168', 'LTP174', 'LTP184', 'LTP185',
-       'LTP186', 'LTP187', 'LTP188', 'LTP189', 'LTP190', 'LTP191',
-       'LTP192', 'LTP193', 'LTP194', 'LTP195', 'LTP196', 'LTP197',
-       'LTP198', 'LTP199', 'LTP200', 'LTP201', 'LTP202', 'LTP207',
-       'LTP209', 'LTP210', 'LTP212', 'LTP214', 'LTP215', 'LTP227', 
-       'LTP228', 'LTP229', 'LTP230', 'LTP231', 'LTP232', 'LTP233',
-       'LTP234', 'LTP235', 'LTP236', 'LTP237', 'LTP238',
-       'LTP239', 'LTP240', 'LTP241', 'LTP242', 'LTP243', 'LTP244',
-       'LTP245', 'LTP246', 'LTP247', 'LTP248', 'LTP249', 'LTP250',
-       'LTP251', 'LTP252', 'LTP253', 'LTP254', 'LTP256', 'LTP258',
-       'LTP259', 'LTP260', 'LTP263', 'LTP264', 'LTP265', 'LTP267',
-       'LTP268', 'LTP269', 'LTP270', 'LTP271', 'LTP272', 'LTP273',
-       'LTP274', 'LTP275', 'LTP276', 'LTP277', 'LTP278', 'LTP279',
-       'LTP280', 'LTP281', 'LTP282', 'LTP283', 'LTP284', 'LTP285',
-       'LTP286', 'LTP287', 'LTP288', 'LTP289', 'LTP290', 'LTP291',
-       'LTP292', 'LTP294', 'LTP332', 'LTP333', 'LTP334', 'LTP335',
-       'LTP336', 'LTP337', 'LTP338'])
-    
 SUBJECT_ACCURACIES = fetch_accuracies(EXPERIMENT, SUBJECTS, SESSIONS_PER_SUBJECT)
 
 NUM_SUBJECTS = SUBJECTS.size
