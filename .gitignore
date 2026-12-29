@@ -11,3 +11,11 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 .venv/
+
+# written by preprocessing/ on the lab server
+data/ltpFR2/
+data/ltpFR2_*
+data/CSVs/
+data/powers_*.csv
+data/*_cap_metadata
+data/biosemi_to_hydrocel_mapping
