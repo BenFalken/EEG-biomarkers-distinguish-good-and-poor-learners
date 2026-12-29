@@ -13,9 +13,9 @@ __pycache__/
 .venv/
 
 # written by preprocessing/ on the lab server
-data_final/
-data_final_MONOPOLAR/
+data/ltpFR2/
+data/ltpFR2_*
 data/CSVs/
 data/powers_*.csv
 data/*_cap_metadata
-data/bipolar_pairs
+data/biosemi_to_hydrocel_mapping
