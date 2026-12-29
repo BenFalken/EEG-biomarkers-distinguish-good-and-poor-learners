@@ -11,3 +11,11 @@ __pycache__/
 .DS_Store
 .ipynb_checkpoints/
 .venv/
+
+# written by preprocessing/ on the lab server
+data_final/
+data_final_MONOPOLAR/
+data/CSVs/
+data/powers_*.csv
+data/*_cap_metadata
+data/bipolar_pairs

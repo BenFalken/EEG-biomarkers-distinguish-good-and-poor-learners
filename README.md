@@ -44,8 +44,9 @@ This writes `figures/Figure_2`, `Figure_3` and `Figure_4`, each as `.png`, `.pdf
 
 The full analysis starts from one trial-level spectral power table. It has one row per encoding event, and its
 columns are participant, session, list, serial position and recall outcome, plus z-scored log power for 8 regions
-of interest × 48 log-spaced frequencies. The table was computed from the raw ltpFR2 EEG on the Computational
-Memory Lab server. Ask the authors for a copy.
+of interest × 48 log-spaced frequencies. The table is built from the ltpFR2 EEG on the Computational Memory Lab
+server by the notebooks in [`preprocessing/`](preprocessing/README.md). Lab members can rebuild it there;
+anyone else can ask the authors for a copy.
 
 Point the pipeline at it:
 
@@ -108,5 +109,6 @@ config.example.toml   template for config.toml
 pipeline/             Python: read the power table, assemble results, draw figures
 R/analyses.R          all mixed models and statistical tests
 data/                 saved R statistics and the head drawing used by the figures
+preprocessing/        lab-server notebooks that build the power table from EEG
 requirements.txt      Python dependencies
 ```
