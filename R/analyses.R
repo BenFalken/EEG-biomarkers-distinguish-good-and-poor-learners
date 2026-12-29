@@ -118,7 +118,7 @@ for (y in PRIMARY) {
   a2[[y]] <- c(coef_stats(m$fit, "Recalled"), list(n_events = nrow(d), diagnostics = m$diagnostics))
 
   # Likelihood-ratio tests for a session random intercept (ML fits). Two codings are reported:
-  # session number crossed with participant (legacy code), and session nested in participant.
+  # session number crossed with participant (as in the original analysis), and session nested in participant.
   m0 <- fit_logged(as.formula(paste(y, "~", BASE_RHS)), d, REML = FALSE)
   for (spec in c("(1 | Session)", "(1 | Participant:Session)")) {
     m1 <- fit_logged(as.formula(paste(y, "~", BASE_RHS, "+", spec)), d, REML = FALSE)

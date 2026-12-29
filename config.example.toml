@@ -1,7 +1,7 @@
 # Copy to config.toml and edit. config.toml is git-ignored so no local paths are committed.
 
 # The trial-level power table (8 ROIs x 48 log-spaced frequencies). Opened read-only.
-power_csv = "~/Downloads/powers_ltpFR2_FULL_FINAL.csv"
+power_csv = "~/data/powers_ltpFR2_FULL.csv"
 
 # Participant recall rate used in A3-A5:
 #   "Subject_Recall"   - the file's own column: mean of each participant's session recall proportions,
@@ -17,9 +17,10 @@ r_cores = 6                 # parallel lmer fits for the Figure 2 grid (each nee
 rscript = "Rscript"
 skip_figure2_grid = false
 
-# Acceptance checks (run_all.py --stages checks).
+# Acceptance checks (run_all.py --stages checks). Optional keys are checked only when set:
+# fill them in from your copy of the power table to detect a changed or truncated file.
 [expected]
 participants = 98
-sha256 = "3eba5e77431858d1bd6d5a7b27a96870e7a0d778057de86ee481abe31e4b1797"   # powers_ltpFR2_FULL_FINAL.csv
-sessions = 2251
-retained_events = 1250995
+# sha256 = ""            # SHA-256 of the power CSV
+# sessions = 0
+# retained_events = 0

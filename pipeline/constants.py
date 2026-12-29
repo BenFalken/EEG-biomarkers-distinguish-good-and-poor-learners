@@ -1,7 +1,6 @@
 """Analysis constants.
 
-The only input is the trial-level power table written by the legacy pipeline
-(powers_ltpFR2_FULL_FINAL.csv). Its frequency grid is fixed by that file: 48 log-spaced frequencies,
+The only input is the trial-level power table (see README). Its frequency grid is fixed by that file: 48 log-spaced frequencies,
 2-128 Hz (np.logspace(1, 7, 48, base=2)). Band and ROI definitions are those stated in the manuscript.
 """
 from pathlib import Path
@@ -9,7 +8,6 @@ from pathlib import Path
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MONTAGE_DIR = REPO_ROOT / 'montage'
 
 FREQS = np.logspace(1.0, 7.0, num=48, base=2)
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 """Single entry point: trial-level power CSV -> results/ and figures/.
 
-    python run_all.py                                   # every stage, using config.toml
-    python run_all.py --stages stats figures report checks
+    python run_all.py                       # every stage, using config.toml
+    python run_all.py --stages figures      # only the manuscript figures (needs no data or config)
 
-Stages (in order): table, stats, figures, report, versions, checks.
+Stages (in order): table, stats, report, versions, checks, figures.
 The input CSV is only ever opened for reading; its SHA-256 is checked before and after the run.
 """
 import argparse
@@ -15,10 +15,10 @@ import subprocess
 import sys
 import tomllib
 
-from pipeline import figures, manuscript, power_table, report
+from pipeline import paper_figures, power_table, report
 from pipeline.constants import BANDS, EXPECTED_BAND_COUNTS, REPO_ROOT, band_mask
 
-STAGES = ['table', 'stats', 'figures', 'report', 'versions', 'checks']
+STAGES = ['table', 'stats', 'report', 'versions', 'checks', 'figures']
 
 
 def load_config(path):
@@ -56,22 +56,8 @@ def stage_stats(cfg, ctx):
 
 
 def stage_figures(cfg, ctx):
-    with open(os.path.join(cfg['results_dir'], 'stats_r.json')) as f:
-        st = json.load(f)
-    meta = {}
-    cells = os.path.join(cfg['results_dir'], 'figure2_cells.csv')
-    if os.path.exists(cells):
-        paths, info = figures.figure2(cells, cfg['figures_dir'])
-        meta['Figure_2'] = {'files': paths, **info}
-    meta['Figure_3'] = {'files': figures.figure3(st['A4'], cfg['figures_dir'])}
-    meta['Figure_4'] = {'files': figures.figure4(st['A5'], cfg['figures_dir'])}
-    for m in meta.values():
-        m['files'] = [os.path.relpath(p, REPO_ROOT) for p in m['files']]
-        ok, details = figures.check_image(os.path.join(REPO_ROOT, m['files'][1]))
-        m['tiff_check'] = {'ok': ok, **details}
-    with open(os.path.join(cfg['results_dir'], 'figures_meta.json'), 'w') as f:
-        json.dump(meta, f, indent=2)
-    print('figures:', json.dumps({k: v['tiff_check'] for k, v in meta.items()}))
+    """Figures 2-4 from the saved R statistics in data/r_statistics/."""
+    paper_figures.main()
 
 
 def stage_report(cfg, ctx):
@@ -79,13 +65,9 @@ def stage_report(cfg, ctx):
         st = json.load(f)
     with open(os.path.join(cfg['derived_dir'], 'event_accounting.json')) as f:
         acct = json.load(f)
-    figs_path = os.path.join(cfg['results_dir'], 'figures_meta.json')
-    figs = json.load(open(figs_path)) if os.path.exists(figs_path) else {}
     desc = report.descriptives(os.path.join(cfg['derived_dir'], 'trial_primary.csv'))
-    res = report.write_results(os.path.join(cfg['results_dir'], 'results.json'), acct, desc, st, figs)
-    report.figure_notes(res, os.path.join(cfg['results_dir'], 'figure_notes.md'))
-    manuscript.write(res, os.path.join(cfg['results_dir'], 'MANUSCRIPT_UPDATE.md'))
-    print('report: wrote results.json, figure_notes.md, MANUSCRIPT_UPDATE.md')
+    report.write_results(os.path.join(cfg['results_dir'], 'results.json'), acct, desc, st)
+    print('report: wrote results.json')
 
 
 def stage_versions(cfg, ctx):
@@ -124,8 +106,6 @@ def stage_checks(cfg, ctx):
             len(acc['frequencies_hz']) == 48 and {b: int(band_mask(b).sum()) for b in BANDS} == EXPECTED_BAND_COUNTS,
         'event accounting adds up': acc['n_rows_in_file'] == acc['n_events_retained'] + acc['n_rows_all_power_nan_dropped'],
         'every p has p_fdr and fdr_family': all('p_fdr' in d and 'fdr_family' in d for _, d in _walk_p(res['stats'])),
-        'figures: TIFF RGB >= 300 dpi at print width':
-            len(res['figures']) >= 2 and all(m['tiff_check']['ok'] for m in res['figures'].values()),
     }
     for key in ('sessions', 'retained_events'):
         if key in exp:
@@ -144,8 +124,8 @@ def main():
     ap.add_argument('--stages', nargs='+', choices=STAGES, default=STAGES)
     ap.add_argument('--config', default=str(REPO_ROOT / 'config.toml'))
     a = ap.parse_args()
-    cfg = load_config(a.config)
     ctx = {}
+    cfg = load_config(a.config) if set(a.stages) - {'figures'} else {}
     for s in a.stages:
         globals()[f'stage_{s}'](cfg, ctx)
 
